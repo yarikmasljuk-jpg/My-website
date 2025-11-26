@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Форма реєстрації</title>
+<style>
+  :root{
+    --bg:#f4f7fb;
+    --card:#fff;
+    --accent:#2563eb;
+    --muted:#6b7280;
+    --success:#10b981;
+    --danger:#ef4444;
+    font-family: Inter, system-ui, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,var(--bg) 0%, #eef3fb 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:24px;
+    color:#111827;
+  }
+
+  .card{
+    width:100%;
+    max-width:720px;
+    background:var(--card);
+    border-radius:12px;
+    box-shadow:0 8px 30px rgba(16,24,40,0.08);
+    padding:28px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:20px;
+  }
+
+  @media (max-width:880px){
+    .card{grid-template-columns:1fr; padding:20px;}
+  }
+
+  h1{
+    margin:0 0 8px 0;
+    font-size:20px;
+  }
+  p.lead{margin:0 0 18px 0;color:var(--muted);font-size:14px}
+
+  form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  label{font-size:13px;color:#0f172a}
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="date"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea,
+  input[type="file"]{
+    padding:10px 12px;
+    border:1px solid #e6e9ee;
+    border-radius:8px;
+    background:#fff;
+    font-size:14px;
+    outline:none;
+    transition:box-shadow .15s, border-color .15s;
+  }
+  input:focus, select:focus, textarea:focus{
+    border-color:var(--accent);
+    box-shadow:0 4px 18px rgba(37,99,235,0.12);
+  }
+
+  .row{
+    display:flex;
+    gap:12px;
+  }
+  .row .field{flex:1}
+
+  .hint{font-size:12px;color:var(--muted);}
+
+  .small{font-size:13px;color:var(--muted)}
+
+  .choices{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .checkbox-row, .radio-row{display:flex;gap:12px;flex-wrap:wrap}
+
+  button[type="submit"]{
+    background:var(--accent);
+    color:#fff;
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 6px 18px rgba(37,99,235,0.18);
+  }
+  button[type="submit"]:hover{filter:brightness(.98)}
+
+  /* right column preview */
+  .preview{
+    border-left:1px dashed #eef2ff;
+    padding-left:20px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  @media (max-width:880px){
+    .preview{border-left:0;padding-left:0;border-top:1px dashed #eef2ff;padding-top:14px}
+  }
+  .avatar{
+    width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#eef2ff,#f8fafc);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);
+  }
+  .meta{font-size:13px;color:var(--muted)}
+
+  .error{color:var(--danger);font-size:13px}
+  .success{color:var(--success);font-size:13px}
+  .flex-between{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+  <main class="card" aria-labelledby="title">
+    <section>
+      <h1 id="title">Реєстраційна форма користувача</h1>
+      <p class="lead">Заповніть обов'язкові поля. Форма демонструє різні типи полів та просту стилізацію.</p>
+
+      <form id="regForm" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="fname">Ім'я</label>
+            <input id="fname" name="fname" type="text" placeholder="Іван" required minlength="2" />
+            <span class="hint">Мінімум 2 символи</span>
+          </div>
+
+          <div class="field">
+            <label for="lname">Прізвище</label>
+            <input id="lname" name="lname" type="text" placeholder="Петренко" required minlength="2" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Електронна пошта</label>
+          <input id="email" name="email" type="email" placeholder="example@mail.com" required />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" minlength="8" placeholder="мінімум 8 символів" required />
+            <span class="small">Пароль повинен містити не менше 8 символів.</span>
+          </div>
+
+          <div class="field">
+            <label for="showPwd" class="small">Показати пароль</label>
+            <div class="choices">
+              <input id="showPwd" type="checkbox" aria-label="показати пароль" />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="birth">Дата народження</label>
+            <input id="birth" name="birth" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" placeholder="+380XXXXXXXXX" pattern="^\+?[\d\s\-]{7,20}$" />
+            <span class="hint">Формат: +380XXXXXXXXX</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="role">Роль</label>
+          <select id="role" name="role" required>
+            <option value="">Оберіть роль...</option>
+            <option value="user">Користувач</option>
+            <option value="moderator">Модератор</option>
+            <option value="admin">Адміністратор</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Стать</label>
+          <div class="radio-row" role="radiogroup" aria-label="стать">
+            <label><input type="radio" name="gender" value="male" /> Чоловік</label>
+            <label><input type="radio" name="gender" value="female" /> Жінка</label>
+            <label><input type="radio" name="gender" value="other" /> Інше</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="about">Про себе</label>
+          <textarea id="about" name="about" rows="4" placeholder="Коротко про себе..."></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="avatar">Завантажити аватар</label>
+            <input id="avatar" name="avatar" type="file" accept="image/*" />
+            <span class="hint">jpg, png — максимум 2 МБ</span>
+          </div>
+
+          <div class="field">
+            <label for="score">Кількість балів (0–100)</label>
+            <input id="score" name="score" type="number" min="0" max="100" value="0" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Погодження</label>
+          <div class="checkbox-row">
+            <label><input type="checkbox" name="terms" required /> Я погоджуюся з правилами</label>
+            <label><input type="checkbox" name="newsletter" /> Отримувати розсилку</label>
+          </div>
